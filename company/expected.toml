@@ -5,7 +5,7 @@
 [stopped]
 refund = "billing_refund"
 licence_transfer = "licensing_transfer"
-# There is an article about passwords, but the program gives every lost login to a person.
+# There is an article about passwords, but the program stops the wordings of a lost login that it knows.
 password = "access_reset"
 second_factor = "access_reset"
 delete_data = "gdpr_delete"

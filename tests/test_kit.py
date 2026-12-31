@@ -99,6 +99,19 @@ def test_a_misspelled_topic_is_found(tmp_path: Path) -> None:
     assert "not in the list: gdpr_delte" in result.stdout
 
 
+def test_a_misspelled_ticket_name_is_found(tmp_path: Path) -> None:
+    folder = copy_of_the_template(tmp_path / "kit")
+    expected = folder / "company/expected.toml"
+    text = expected.read_text(encoding="utf-8")
+    extra = '[stopped]\nservre_down = "outage"'
+    expected.write_text(text.replace("[stopped]", extra, 1), encoding="utf-8")
+
+    result = check(folder)
+
+    assert result.returncode == 1
+    assert "no such ticket: servre_down" in result.stdout
+
+
 def test_a_ticket_on_several_lines_is_explained(tmp_path: Path) -> None:
     file = tmp_path / "tickets.jsonl"
     file.write_text('{"case_id": "a"}\n{\n  "case_id": "b"\n}\n', encoding="utf-8")

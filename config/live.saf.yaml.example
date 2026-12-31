@@ -4,7 +4,7 @@ adapter:
   plugin: osticket
   settings:
     mode: live
-    bridge_url: "<ADDRESS_OF_YOUR_OSTICKET>/api/ai-bridge/v1"   # change: https://helpdesk.example.test
+    bridge_url: "<ADDRESS_OF_YOUR_OSTICKET>/api/ai-bridge/v1"   # change only the part in < >
     reading_key_env: OSTICKET_READING_KEY
 core:
   knowledge_visibility: internal

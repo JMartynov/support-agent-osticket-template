@@ -63,6 +63,13 @@ def check_topics(policy: dict[str, Any], out: Report) -> None:
         print(f"      not in the list: {', '.join(unknown)}")
 
 
+def check_names(stopped: dict[str, str], ids: dict[str, str], out: Report) -> None:
+    unknown = sorted(set(stopped) - set(ids))
+    out.line(not unknown, "every name under [stopped] has a ticket")
+    if unknown:
+        print(f"      no such ticket: {', '.join(unknown)}")
+
+
 def check_rules(server: Server, ids: dict[str, str], stopped: dict[str, str], out: Report) -> None:
     for name, ticket_id in ids.items():
         result = write_draft(server, ticket_id)
@@ -112,9 +119,10 @@ def main() -> int:
     server = Server(config)
     try:
         offered = {tool["name"] for tool in server.ask("tools/list", {})["tools"]}
-        out.line(offered == TOOLS, "no tool can send a reply or change a ticket")
+        out.line(offered == TOOLS, "only the four known tools, and none sends a reply")
         steps: list[Callable[[], None]] = [
             lambda: check_topics(policy, out),
+            lambda: check_names(expected["stopped"], ids, out),
             lambda: check_rules(server, ids, expected["stopped"], out),
             lambda: check_articles(server, expected, out),
             lambda: check_note_once(server, drafted, out),
