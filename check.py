@@ -19,7 +19,7 @@ from server import Server
 
 HOME = Path(__file__).resolve().parent
 COMPANY = HOME / "company"
-#: Everything that the server may offer in the demo. None of these can send or change anything.
+#: Everything that the server may offer in the demo. None of these can send a reply or change a ticket.
 TOOLS = {"read_ticket", "search_knowledge", "find_tickets", "write_note"}
 #: The osTicket emulator puts a mark in front of the titles of its made-up articles.
 SEED_MARK = re.compile(r"^\[saf[0-9a-f]+\] ")

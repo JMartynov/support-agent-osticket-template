@@ -43,7 +43,7 @@ Change one file, run `uv run kit.py demo --reset` and `uv run kit.py check`, and
 1. Make a copy of your osTicket for tests, with made-up tickets, and a backup of its database.
 2. Install the plugin from `projects/osticket-ai-bridge/include/plugins/ai-bridge` as its
    [guide](https://github.com/JMartynov/osticket-ai-bridge#installation) says, but **without the folder `dev-only`**, which is only
-   for the plugin's own tests. Enter the id of the bot's staff account, a reading key and the address of your computer. Leave the
+   for the plugin's own tests. Enter the user name or the id of the bot's staff account, a reading key and the address of your computer. Leave the
    action key empty.
 3. Copy `config/live.saf.yaml.example` to `config/live.saf.yaml` and change the marked lines. Enter the ids of your test
    tickets under `test_ticket_allowlist`. The empty list refuses every ticket. The list limits which tickets can be opened and written to. An allowed
