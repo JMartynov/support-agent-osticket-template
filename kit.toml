@@ -8,6 +8,6 @@ key_variable = "OSTICKET_READING_KEY"
 # The versions that this template was tested with. Change them on purpose, then run "check" again.
 # osticket-ai-bridge is the plugin for your osTicket, the others run on your computer.
 [projects]
-support-agent-core = "6f24b8380d50a6319f475ec8248c64a78832f2e5"
-adapter-osticket = "33c0f389edf1b950520a767163eab6bd3394329f"
+support-agent-core = "dae2e65e35f6980f72cc66eeac946f16f9c9d085"
+adapter-osticket = "6c6095448892bb6268040938bd56bbb7e8ba75bc"
 osticket-ai-bridge = "bb969ed23d492e9366288f19c11218698c396677"

@@ -16,7 +16,7 @@ mcp:
   staff_ref: engineer_1               # change: your own id, never a name or an e-mail address
   database: "{state}/saf_mcp.sqlite"
   test_ticket_allowlist: []           # change: the ids of your test tickets, in quotes. [] refuses every ticket
-  # ticket_search is left out on purpose: a search does not follow the list above.
+  ticket_search: {enabled: true}      # with the list above, it shows only your test tickets
   company_rules:
     - id: one-question
       text: If a ticket does not say what happens, ask the customer one open question and nothing else.
