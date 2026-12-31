@@ -1,0 +1,23 @@
+# Your osTicket, a copy for tests. Copy to config/live.saf.yaml (git ignores it) and change the marked lines.
+# No key in this file, only the name of the variable that holds it.
+adapter:
+  plugin: osticket
+  settings:
+    mode: live
+    bridge_url: "<ADDRESS_OF_YOUR_OSTICKET>/api/ai-bridge/v1"   # change: https://helpdesk.example.test
+    reading_key_env: OSTICKET_READING_KEY
+core:
+  knowledge_visibility: internal
+  policy_files: ["{home}/config/policy.yaml"]
+  kill_switch_file: "{home}/config/kill_switch.yaml"
+mcp:
+  tenant_id: my_test_osticket         # change: a short name for this helpdesk
+  acl_scopes: [support, all, osticket-internal]   # osticket-internal: articles that are not public
+  staff_ref: engineer_1               # change: your own id, never a name or an e-mail address
+  database: "{state}/saf_mcp.sqlite"
+  test_ticket_allowlist: []           # change: the ids of your test tickets, in quotes. [] refuses every ticket
+  company_rules:
+    - id: one-question
+      text: If a ticket does not say what happens, ask the customer one open question and nothing else.
+    - id: no-date
+      text: Never name a date for a repair. Say that a colleague will write.

@@ -1,0 +1,13 @@
+# made by kit.py: checkouts of the projects, demo data, generated configuration
+/projects/
+/.state/
+# your own values: never commit them
+/config/live.saf.yaml
+.env
+*.log
+.mcp.json
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

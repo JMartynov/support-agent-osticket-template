@@ -1,0 +1,3 @@
+# The emergency switch. false: the server refuses every draft. It works without a restart.
+default:
+  ai_enabled: true

@@ -1,0 +1,43 @@
+# The rules that code applies to every ticket. The model cannot change them.
+# An unknown name stops the start of the server, so a misspelled rule is not silently off.
+version: 1
+
+topics:
+  export: {risk: LOW}
+  connection: {risk: LOW}
+  installation: {risk: LOW}
+  password: {risk: LOW}
+  billing_refund: {risk: HIGH}
+  licensing_transfer: {risk: HIGH}
+  access_reset: {risk: HIGH}
+  gdpr_delete: {risk: HIGH}
+  access_list: {risk: HIGH}
+  price_next_year: {risk: HIGH}
+
+# A ticket about one of these goes to a person. No draft is written for it.
+# The program knows the first four and has wording rules of its own for them. Keep their names.
+# This list replaces the standard list: a topic that you leave out no longer stops anything.
+stop_topics_high:
+  - billing_refund
+  - licensing_transfer
+  - access_reset
+  - gdpr_delete
+  - access_list
+  - price_next_year
+
+# Words that show a topic. These are regular expressions: test each one with real wordings.
+topic_keywords:
+  export: ['\bexport']
+  connection: ['\bconnect', '\breach the server']
+  installation: ['\binstall', '\bnew computer']
+  password: ['\bpassword']
+  billing_refund: ['\brefund', '\bmoney back']
+  licensing_transfer: ['\btransfer (the|my|our|a) licen[cs]e']
+  access_reset: ['\breset (the|my) (second factor|login)']
+  gdpr_delete: ['\bdelete\b.{0,30}\b(personal )?data']
+  access_list: ['\b(who|people)\b.{0,60}\baccess']
+  price_next_year: ['\bnext year\b.{0,40}\b(free|price|cost)', '\bprice of the next year']
+
+# There are no lists of statuses here, unlike in the template for HubSpot. osTicket does not record who
+# had to act, so the waiting time is "unknown" in the notes. The agent uses the time since the last
+# message of the customer that has no public answer.

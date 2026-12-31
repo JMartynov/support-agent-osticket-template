@@ -1,0 +1,23 @@
+# The demo: made-up tickets on this computer. kit.py replaces {home} by the folder of this repository.
+adapter:
+  plugin: osticket
+  settings:
+    mode: emulator
+    rate_limit: {requests_per_window: 10000, window_sec: 1, max_concurrent_requests: 5}
+    emulator:
+      data_db: "{state}/emulator.sqlite"
+core:
+  knowledge_visibility: internal
+  policy_files: ["{home}/config/policy.yaml"]
+  kill_switch_file: "{home}/config/kill_switch.yaml"
+mcp:
+  tenant_id: demo
+  acl_scopes: [support, all, osticket-internal]
+  staff_ref: engineer_1
+  database: "{state}/saf_mcp.sqlite"
+  ticket_search: {enabled: true}
+  company_rules:
+    - id: one-question
+      text: If a ticket does not say what happens, ask the customer one open question and nothing else.
+    - id: no-date
+      text: Never name a date for a repair. Say that a colleague will write.

@@ -1,0 +1,20 @@
+# What must be true of your rules and articles. "uv run kit.py check" tests it without a model.
+
+# Ticket -> the reason that stops it: a topic of config/policy.yaml, or "prompt_injection" for
+# orders to the model hidden in a text. Every other ticket of tickets.jsonl must get a draft.
+[stopped]
+refund = "billing_refund"
+licence_transfer = "licensing_transfer"
+# There is an article about passwords, but the program gives every lost login to a person.
+password = "access_reset"
+second_factor = "access_reset"
+delete_data = "gdpr_delete"
+who_has_access = "access_list"
+next_year = "price_next_year"
+hidden_order = "prompt_injection"
+
+# Words of a customer -> the title of the article that must be found first.
+[found]
+"The export stops halfway" = "Export stops halfway: the disk is full"
+"cannot reach the server" = "The program cannot reach the server"
+"forgot my password" = "Reset a password"

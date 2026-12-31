@@ -1,0 +1,13 @@
+# What kit.py needs to know about this helpdesk.
+adapter = "adapter-osticket"
+server_name = "support-agent-osticket"
+seed = ["python", "-m", "saf_adapter_osticket.emulator", "seed"]
+own_files = []
+key_variable = "OSTICKET_READING_KEY"
+
+# The versions that this template was tested with. Change them on purpose, then run "check" again.
+# osticket-ai-bridge is the plugin for your osTicket, the others run on your computer.
+[projects]
+support-agent-core = "6f24b8380d50a6319f475ec8248c64a78832f2e5"
+adapter-osticket = "33c0f389edf1b950520a767163eab6bd3394329f"
+osticket-ai-bridge = "bb969ed23d492e9366288f19c11218698c396677"
