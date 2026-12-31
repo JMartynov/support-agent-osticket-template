@@ -106,8 +106,19 @@ def live() -> Path:
     return write_config(HOME / "config/live.saf.yaml", "live")
 
 
+def refuse_broken_lines(file: Path) -> None:
+    for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), start=1):
+        try:
+            json.loads(line)
+        except json.JSONDecodeError as error:
+            message = f"{file.name}, line {number}: each line must be one complete JSON object"
+            raise KitError(message) from error
+
+
 def demo(reset: bool, name: str = "demo") -> Path:
     company = HOME / "company"
+    for name_of_file in ("tickets.jsonl", "articles.jsonl"):
+        refuse_broken_lines(company / name_of_file)
     command = [
         *KIT["seed"],
         *("--dir", str(STATE / name)),

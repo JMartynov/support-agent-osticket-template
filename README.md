@@ -46,7 +46,8 @@ Change one file, run `uv run kit.py demo --reset` and `uv run kit.py check`, and
    for the plugin's own tests. Enter the id of the bot's staff account, a reading key and the address of your computer. Leave the
    action key empty.
 3. Copy `config/live.saf.yaml.example` to `config/live.saf.yaml` and change the marked lines. Enter the ids of your test
-   tickets under `test_ticket_allowlist`. The empty list refuses every ticket. The id is the number in the address of the ticket's page,
+   tickets under `test_ticket_allowlist`. The empty list refuses every ticket. The list limits which tickets can be opened and written to. An allowed
+   ticket can still show Claude texts of other tickets of the same customer. The id is the number in the address of the ticket's page,
    not the ticket number.
 4. Write your articles into the FAQ of osTicket: the agent reads them there. Delete old ones. An unpublished article becomes an
    internal one, and the agent still finds it.
@@ -73,8 +74,15 @@ real ticket is involved.
 
 ## What git ignores
 
-`config/live.saf.yaml` and `.env` are ignored, and so are the folders `projects/` and `.state/`. Keep a copy of this
-template with your own values in a private repository. Never commit a key.
+`config/live.saf.yaml` and `.env` are ignored, and so are the folders `projects/` and `.state/`. Never commit a key.
+
+Your clone still points to this public template. Make an empty **private** repository, then keep the template under another name:
+
+```bash
+git remote rename origin template
+git remote add origin <address of your private repository>
+git push -u origin main
+```
 
 ## Tests
 
@@ -82,7 +90,7 @@ template with your own values in a private repository. Never commit a key.
 uv run pytest
 ```
 
-They need `uv run kit.py install`. Two of them break a rule on purpose and expect `kit.py check` to notice.
+They need `uv run kit.py install`. Three of them break a rule on purpose and expect `kit.py check` to notice.
 
 ## Licence and names
 

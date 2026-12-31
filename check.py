@@ -13,6 +13,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import yaml  # type: ignore[import-untyped]  # it comes with the projects
+
 from server import Server
 
 HOME = Path(__file__).resolve().parent
@@ -49,6 +51,15 @@ def write_draft(server: Server, ticket_id: str) -> dict[str, Any]:
         correlation_id=ticket["messages"]["correlation_id"],
         content={"draft": {"text": DRAFT, "cited_kb_ids": []}},
     )
+
+
+def check_topics(policy: dict[str, Any], out: Report) -> None:
+    """The server accepts any topic name, so a misspelled one would switch a rule off."""
+    used = {*policy["stop_topics_high"], *policy["topic_keywords"]}
+    unknown = sorted(used - set(policy["topics"]))
+    out.line(not unknown, "every topic of the rules is in the list of topics")
+    if unknown:
+        print(f"      not in the list: {', '.join(unknown)}")
 
 
 def check_rules(server: Server, ids: dict[str, str], stopped: dict[str, str], out: Report) -> None:
@@ -93,6 +104,7 @@ def check_switch(server: Server, ticket_id: str, switch: Path, out: Report) -> N
 def main() -> int:
     config, switch = Path(sys.argv[1]), Path(sys.argv[2])
     expected = tomllib.loads((COMPANY / "expected.toml").read_text(encoding="utf-8"))
+    policy = yaml.safe_load((HOME / "config/policy.yaml").read_text(encoding="utf-8"))
     ids = ticket_ids(switch.parent)
     drafted = next(ids[name] for name in ids if name not in expected["stopped"])
     out = Report()
@@ -101,6 +113,7 @@ def main() -> int:
         offered = {tool["name"] for tool in server.ask("tools/list", {})["tools"]}
         out.line(offered == TOOLS, "no tool can send a reply or change a ticket")
         steps: list[Callable[[], None]] = [
+            lambda: check_topics(policy, out),
             lambda: check_rules(server, ids, expected["stopped"], out),
             lambda: check_articles(server, expected, out),
             lambda: check_note_once(server, drafted, out),

@@ -1,5 +1,5 @@
 # The rules that code applies to every ticket. The model cannot change them.
-# An unknown name stops the start of the server, so a misspelled rule is not silently off.
+# A misspelled setting stops the start of the server. A misspelled topic does not: the check finds it.
 version: 1
 
 topics:

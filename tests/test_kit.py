@@ -87,6 +87,26 @@ def test_a_deleted_rule_is_found(tmp_path: Path) -> None:
     assert "FAIL  next_year: goes to a person" in result.stdout
 
 
+def test_a_misspelled_topic_is_found(tmp_path: Path) -> None:
+    folder = copy_of_the_template(tmp_path / "kit")
+    policy = folder / "config/policy.yaml"
+    text = policy.read_text(encoding="utf-8")
+    policy.write_text(text.replace("- gdpr_delete", "- gdpr_delte"), encoding="utf-8")
+
+    result = check(folder)
+
+    assert result.returncode == 1
+    assert "not in the list: gdpr_delte" in result.stdout
+
+
+def test_a_ticket_on_several_lines_is_explained(tmp_path: Path) -> None:
+    file = tmp_path / "tickets.jsonl"
+    file.write_text('{"case_id": "a"}\n{\n  "case_id": "b"\n}\n', encoding="utf-8")
+
+    with pytest.raises(kit.KitError, match=r"tickets\.jsonl, line 2: each line"):
+        kit.refuse_broken_lines(file)
+
+
 def test_a_misspelled_rule_stops_the_server(tmp_path: Path) -> None:
     folder = copy_of_the_template(tmp_path / "kit")
     policy = folder / "config/policy.yaml"
