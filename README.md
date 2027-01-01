@@ -93,7 +93,24 @@ uv run pytest
 
 They need `uv run kit.py install`. Four of them break something on purpose and expect `kit.py check` to notice.
 
-## Licence and names
+## Disclaimer
 
-MIT, see [LICENSE](LICENSE). osTicket is a trademark of its owner. This is an independent project, neither endorsed nor sponsored by
-the owner of the name.
+This software is given away free of charge, as is and without warranty. The [licence](LICENSE) applies; this text does not limit
+the rights that it grants. No support, updates or availability are promised.
+
+The software uses AI. Results can be wrong, incomplete or unsafe and need review by a person before use. It is not designed
+for emergencies or for medical, legal, financial or other high-risk decisions. You choose which data goes to an AI provider.
+You are responsible for data protection, your accounts and the terms of the connected services.
+
+This is an independent project, neither affiliated with nor endorsed by the owners of the named products. Product names belong to
+their owners and only say what the software works with.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
+
+### Licence of contributions
+
+By opening a pull request you offer your contribution under the licence of this repository. Sign off each commit
+(`git commit -s`) to confirm the [Developer Certificate of Origin](https://developercertificate.org/): you may submit this code,
+and your employer or others with rights to it agree. Check generated code for copied parts before you submit it.
