@@ -1,97 +1,108 @@
 # support-agent-osticket-template
 
+[![ci](https://github.com/JMartynov/support-agent-osticket-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JMartynov/support-agent-osticket-template/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE) [![Python 3.11 or newer](https://img.shields.io/badge/python-3.11%2B-blue)](docs/installation.md#what-you-need)
+
 A template to set up the [Support Agent Framework](https://github.com/JMartynov/support-agent-core) for **osTicket** in a
-company of your own. It starts with made-up tickets on your computer and ends at a test copy of your osTicket.
+company of your own. Claude reads a ticket, looks for the answer in your articles and writes an **internal note**; rules in code
+decide which tickets go to a person, and no tool can send a reply or change a ticket.
 
-Claude reads a ticket, looks for the answer in your articles and writes an **internal note**. Its tools cannot send
-a reply or change a ticket. Rules in code decide which tickets go to a person.
-
-> **Status:** an example, tested with made-up data only. On 31 December 2026 the steps below were also tried on an unmodified osTicket 1.18.5 in Docker. The projects have not been used
-> with a real helpdesk yet. Do not connect it to a helpdesk with real customers.
+> **Status:** an example, tested with made-up data only. On 31 December 2026 the steps for osTicket were also
+> tried on an unmodified osTicket 1.18.5 in Docker. The projects have not been used with a real helpdesk yet. Do not
+> connect it to a helpdesk with real customers.
 
 The company in the examples is invented. All tickets and articles are made up.
 
-## Try it
+## Which problem do you have?
 
-You need [Git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/) and Claude Code. Tested on Windows only.
+| Problem | What helps here | Where |
+| --- | --- | --- |
+| I want to see what such an agent does, without an account | Twelve made-up tickets on your computer | `uv run kit.py demo` |
+| Sensitive questions, such as refunds, must never get a draft | Rules in code, outside of the model | [Rules](docs/configuration.md#configpolicyyaml-the-rules) |
+| I do not know whether my rules really work | A check with your own examples, without a model | `uv run kit.py check` |
+| The answers must come from our articles | A search in your articles only | [Articles](docs/configuration.md#companyarticlesjsonl) |
+| I want to stop everything at once | One file, without a restart | [Emergency switch](docs/configuration.md#configkill_switchyaml-the-emergency-switch) |
+| I want to try it with osTicket, and safely | A list of test tickets, and everything else is refused | [Connect osTicket](docs/quick-start.md#connect-a-test-copy-of-your-osticket) |
+| I do not want to work with files and commands | A program that asks and installs | [support-agent-osticket-installer](https://github.com/JMartynov/support-agent-osticket-installer) |
+
+## Quick start
+
+You need [Git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/getting-started/installation/), about 500 MB of space, and
+for the last step Claude Code. uv brings Python 3.11 or newer. Tested on Windows only. Details: [installation](docs/installation.md).
 
 ```bash
+git clone https://github.com/JMartynov/support-agent-osticket-template.git
+cd support-agent-osticket-template
 uv run kit.py install        # gets the projects at the versions in kit.toml
 uv run kit.py demo           # makes twelve tickets and shows their ids
 uv run kit.py check          # tests rules, articles and switch, without a model
 uv run kit.py connect demo   # shows the command that starts Claude
 ```
 
-Run the command that the last step shows. In Claude, write, with an id from the second step: "Read ticket 1 with the support
-agent tools, look for an article, and save an internal note with a draft of the answer."
+Run the command that the last step shows. In Claude, write, with an id from `demo`: "Read ticket 1 with the support
+agent tools, look for an article, and save an internal note with a draft of the answer." With the expected output:
+[quick start](docs/quick-start.md).
+
+## Most used commands
+
+| You want to | Command |
+| --- | --- |
+| start again after a change in `company/` | `uv run kit.py demo --reset` |
+| test your rules | `uv run kit.py check` |
+| read one ticket of your own osTicket, without a model | `uv run kit.py read 12345` |
+| start Claude with your own osTicket | `uv run kit.py connect live` |
+| run the tests | `uv run pytest` |
+
+All commands: [docs/cli.md](docs/cli.md).
 
 ## Make it yours
 
-| File | What to put there |
+Put your tickets and articles into `company/` and your rules into `config/policy.yaml`. Change one file, run
+`uv run kit.py demo --reset` and `uv run kit.py check`, and commit. Close Claude first. Every file and setting:
+[docs/configuration.md](docs/configuration.md).
+
+## Something does not work
+
+| You see | What to do |
 | --- | --- |
-| `company/tickets.jsonl` | Typical questions of your customers, **rewritten by you**: no names, addresses, numbers or passwords |
-| `company/articles.jsonl` | Your articles, for the demo only. Later the agent reads the FAQ of your osTicket |
-| `company/expected.toml` | Which tickets must go to a person, and which article must be found |
-| `config/policy.yaml` | Your sensitive topics and the words that show them |
-| `config/kill_switch.yaml` | `ai_enabled: false` stops every draft at once |
-| `config/demo.saf.yaml` | Working rules for Claude under `company_rules`. Copy them to `config/live.saf.yaml` later |
+| `the projects are missing` | `uv run kit.py install` |
+| `close Claude first, it holds the demo` | Close Claude, then repeat |
+| `already seeded: use 'list', or 'seed --reset'` | `uv run kit.py demo --reset` |
+| `check` ends with `the server stopped, its log is ...` | Open this log. Its last line names the mistake, for example a misspelled name in `policy.yaml` |
+| `the variable OSTICKET_READING_KEY is not set in this window` | Set it in the same terminal |
+| `TICKET_NOT_IN_TEST_ALLOWLIST` | Add the id of your **test** ticket to `test_ticket_allowlist` in `config/live.saf.yaml` |
 
-Change one file, run `uv run kit.py demo --reset` and `uv run kit.py check`, and commit. Close Claude first: it holds the files of the demo.
-After a change of `demo.saf.yaml`, also run `uv run kit.py connect demo` again.
+More: [docs/troubleshooting.md](docs/troubleshooting.md).
 
-## Connect a copy of your osTicket
+## Documentation
 
-1. Make a copy of your osTicket for tests, with made-up tickets, and a backup of its database.
-2. Install the plugin from `projects/osticket-ai-bridge/include/plugins/ai-bridge` as its
-   [guide](https://github.com/JMartynov/osticket-ai-bridge#installation) says, but **without the folder `dev-only`**, which is only
-   for the plugin's own tests. Enter the user name or the id of the bot's staff account, a reading key and the address of your computer. Leave the
-   action key empty.
-3. Copy `config/live.saf.yaml.example` to `config/live.saf.yaml` and change the marked lines. Enter the ids of your test
-   tickets under `test_ticket_allowlist`. The id is the number in the address of the ticket's page, not the ticket number.
-   The empty list refuses every ticket. The list limits which tickets Claude can open, find and write to. It does not limit
-   help articles.
-4. Write your articles into the FAQ of osTicket: the agent reads them there. Delete old ones. An unpublished article becomes an
-   internal one, and the agent still finds it.
-5. Put the key into the variable `OSTICKET_READING_KEY` of the terminal, without writing it into a command. In Windows PowerShell:
+| Page | Content |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Index of all pages, also of the other repositories |
+| [Installation](docs/installation.md) | What you need, install, update, remove |
+| [Quick start](docs/quick-start.md) | First note, then your own osTicket |
+| [How it works](docs/how-it-works.md) | Parts, the way of a ticket, data, protection |
+| [Settings](docs/configuration.md) | Every file and setting |
+| [Commands](docs/cli.md) | Every command, option and exit code |
+| [Troubleshooting](docs/troubleshooting.md) | Messages and solutions |
+| [Best practices](docs/best-practices.md) | Why it is built this way, and how to keep that when you change it |
 
-   ```powershell
-   $env:OSTICKET_READING_KEY = [Net.NetworkCredential]::new('', (Read-Host -AsSecureString)).Password
-   ```
+## Related repositories
 
-   In bash or zsh: `read -rs OSTICKET_READING_KEY && export OSTICKET_READING_KEY`
-6. Read one ticket without a model: `uv run kit.py read <ticket id>`. It writes nothing and shows no text of the ticket.
-7. `uv run kit.py connect live` shows the command that starts Claude. Run it in the same terminal, unchanged. The key is in the
-   environment of this terminal, and a model that can run commands could read it and call the helpdesk past all rules.
-   `--restricted` takes these tools away.
+| Repository | What it is |
+| --- | --- |
+| [support-agent-core](https://github.com/JMartynov/support-agent-core) | Core and server for Claude |
+| [adapter-osticket](https://github.com/JMartynov/adapter-osticket) | Connector to osTicket |
+| [osticket-ai-bridge](https://github.com/JMartynov/osticket-ai-bridge) | Plugin inside of osTicket |
+| [support-agent-osticket-installer](https://github.com/JMartynov/support-agent-osticket-installer) | The same goal with an installation program |
+| [support-agent-hubspot-template](https://github.com/JMartynov/support-agent-hubspot-template) | This template for HubSpot |
 
-After a change of `live.saf.yaml`, run `uv run kit.py connect live` again and start Claude again: the server reads a copy with the paths
-of your computer. `policy.yaml` needs only a new start of Claude, and `kill_switch.yaml` works at once.
+## Security and privacy
 
-If you make a new copy of your osTicket, delete the folder `.state/live`. The server remembers there which notes it has written, and the ids of
-the new tickets can be the same as the old ones.
-
-Ticket text goes to the model that you connect. Settle this with the person who is responsible for data protection before any
-real ticket is involved.
-
-## What git ignores
-
-`config/live.saf.yaml` and `.env` are ignored, and so are the folders `projects/` and `.state/`. Never commit a key.
-
-Your clone still points to this public template. Make an empty **private** repository, then keep the template under another name:
-
-```bash
-git remote rename origin template
-git remote add origin <address of your private repository>
-git push -u origin main
-```
-
-## Tests
-
-```bash
-uv run pytest
-```
-
-They need `uv run kit.py install`. Four of them break something on purpose and expect `kit.py check` to notice.
+- Report a security problem as described in [SECURITY.md](SECURITY.md), not in a public issue.
+- Ticket text goes to the model that you connect. Settle this with the person who is responsible for data protection before any
+  real ticket is involved.
+- Never commit a key. Git ignores `config/live.saf.yaml`, `.env`, `projects/` and `.state/`.
+- Put only made-up or rewritten tickets into `company/`: no names, addresses, numbers or passwords.
 
 ## Disclaimer
 
